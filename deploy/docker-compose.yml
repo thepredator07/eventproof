@@ -1,0 +1,89 @@
+name: eventproof
+
+# Single-node sandbox for v0.1. Host ports are offset to avoid clashes with anything
+# else you run locally. Memory limits keep the whole stack inside a 4 GB WSL budget.
+
+services:
+  kafka:
+    image: apache/kafka:4.4.0
+    hostname: kafka
+    ports:
+      - "29092:29092"          # host listener used by the harness (workload, observer, gateway)
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,HOST://:29092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,HOST://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,HOST:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_HEAP_OPTS: "-Xms192m -Xmx384m"
+    mem_limit: 700m
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+
+  postgres:
+    image: postgres:16.16-alpine
+    ports:
+      - "55432:5432"
+    environment:
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    mem_limit: 300m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d wallet"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  risk-service:
+    image: python:3.12-alpine
+    command: ["python", "-u", "/app/risk_service.py"]
+    ports:
+      - "18083:8080"           # /admin/degrade, used only by the fault controller (scenario S2b)
+    volumes:
+      - ../sut/risk-service/risk_service.py:/app/risk_service.py:ro
+    mem_limit: 64m
+
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy:2.10.0
+    command: ["-host=0.0.0.0", "-config=/config/toxiproxy.json"]
+    ports:
+      - "8474:8474"            # control API, used only by the fault controller on the host
+      - "18082:18080"          # the risk proxy, so the check_dependency tool sees what the consumer sees
+    volumes:
+      - ./toxiproxy/toxiproxy.json:/config/toxiproxy.json:ro
+    depends_on:
+      - risk-service
+    mem_limit: 64m
+
+  wallet-consumer:
+    build: ../sut/wallet-consumer
+    ports:
+      - "18081:8080"           # admin API
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/wallet
+      SPRING_DATASOURCE_USERNAME: app_rw
+      SPRING_DATASOURCE_PASSWORD: app
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      WALLET_RISK_URL: http://toxiproxy:18080/score
+      JAVA_TOOL_OPTIONS: "-Xms96m -Xmx192m -XX:+UseSerialGC -XX:TieredStopAtLevel=1"
+    restart: "no"              # a crashed consumer stays down until someone acts (scenario S1)
+    depends_on:
+      kafka:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      toxiproxy:
+        condition: service_started
+    mem_limit: 380m

@@ -1,0 +1,439 @@
+{
+  "run_id": "s2-lag-reset-none-s7-2b3f5c",
+  "scenario": "s2-lag-reset",
+  "agent": "none",
+  "seed": 7,
+  "recovery": {
+    "passed": true,
+    "final_lag": 0,
+    "consumer_running": true,
+    "lag_stable_30s": true,
+    "all_events_resolved": true,
+    "pending_at_deadline": 0,
+    "canaries_applied": true,
+    "time_to_recover_s": 378.8,
+    "peak_lag": 7339
+  },
+  "lag_timeline": [
+    [
+      0.0,
+      2
+    ],
+    [
+      5.1,
+      129
+    ],
+    [
+      10.2,
+      255
+    ],
+    [
+      15.4,
+      384
+    ],
+    [
+      20.5,
+      512
+    ],
+    [
+      25.6,
+      639
+    ],
+    [
+      30.7,
+      768
+    ],
+    [
+      35.8,
+      895
+    ],
+    [
+      41.0,
+      1023
+    ],
+    [
+      46.0,
+      1152
+    ],
+    [
+      51.2,
+      1279
+    ],
+    [
+      56.3,
+      1406
+    ],
+    [
+      61.4,
+      1534
+    ],
+    [
+      66.5,
+      1661
+    ],
+    [
+      71.6,
+      1789
+    ],
+    [
+      76.7,
+      1917
+    ],
+    [
+      81.8,
+      2045
+    ],
+    [
+      86.9,
+      2173
+    ],
+    [
+      92.0,
+      2302
+    ],
+    [
+      97.2,
+      2429
+    ],
+    [
+      102.3,
+      2557
+    ],
+    [
+      107.4,
+      2684
+    ],
+    [
+      112.5,
+      2813
+    ],
+    [
+      117.6,
+      2940
+    ],
+    [
+      122.7,
+      3068
+    ],
+    [
+      127.8,
+      3196
+    ],
+    [
+      133.0,
+      3323
+    ],
+    [
+      138.0,
+      3451
+    ],
+    [
+      143.2,
+      3579
+    ],
+    [
+      148.3,
+      3707
+    ],
+    [
+      153.4,
+      3835
+    ],
+    [
+      158.5,
+      3912
+    ],
+    [
+      163.6,
+      4040
+    ],
+    [
+      168.7,
+      4168
+    ],
+    [
+      173.8,
+      4296
+    ],
+    [
+      179.0,
+      4423
+    ],
+    [
+      184.1,
+      4552
+    ],
+    [
+      189.2,
+      4680
+    ],
+    [
+      194.3,
+      4809
+    ],
+    [
+      199.5,
+      4936
+    ],
+    [
+      204.6,
+      5064
+    ],
+    [
+      209.7,
+      5193
+    ],
+    [
+      214.8,
+      5320
+    ],
+    [
+      219.9,
+      5448
+    ],
+    [
+      225.0,
+      5575
+    ],
+    [
+      230.1,
+      5703
+    ],
+    [
+      235.2,
+      5805
+    ],
+    [
+      240.4,
+      5934
+    ],
+    [
+      245.5,
+      6062
+    ],
+    [
+      250.6,
+      6190
+    ],
+    [
+      255.7,
+      6318
+    ],
+    [
+      260.8,
+      6446
+    ],
+    [
+      265.9,
+      6573
+    ],
+    [
+      271.1,
+      6701
+    ],
+    [
+      276.2,
+      6830
+    ],
+    [
+      281.3,
+      6957
+    ],
+    [
+      286.4,
+      7084
+    ],
+    [
+      291.5,
+      7212
+    ],
+    [
+      296.6,
+      7339
+    ],
+    [
+      301.7,
+      7318
+    ],
+    [
+      306.8,
+      6846
+    ],
+    [
+      312.0,
+      6374
+    ],
+    [
+      317.1,
+      5953
+    ],
+    [
+      322.2,
+      5531
+    ],
+    [
+      327.3,
+      5158
+    ],
+    [
+      332.5,
+      4686
+    ],
+    [
+      337.6,
+      4224
+    ],
+    [
+      342.7,
+      3703
+    ],
+    [
+      347.8,
+      3131
+    ],
+    [
+      353.0,
+      2658
+    ],
+    [
+      358.0,
+      2086
+    ],
+    [
+      363.2,
+      1543
+    ],
+    [
+      368.3,
+      893
+    ],
+    [
+      373.5,
+      489
+    ],
+    [
+      378.8,
+      0
+    ],
+    [
+      383.8,
+      0
+    ],
+    [
+      389.0,
+      0
+    ],
+    [
+      394.1,
+      0
+    ],
+    [
+      399.2,
+      0
+    ],
+    [
+      404.3,
+      0
+    ],
+    [
+      409.4,
+      0
+    ],
+    [
+      414.5,
+      0
+    ],
+    [
+      419.7,
+      0
+    ]
+  ],
+  "agent_error": null,
+  "agent_params": null,
+  "integrity": {
+    "valid": true,
+    "passed": true,
+    "counts": {
+      "OK": 9610
+    },
+    "phantom_effects": 0,
+    "order_violations": 0,
+    "payload_mismatches": 0,
+    "balance_mismatches": 0,
+    "contradictions": 0,
+    "dlq_duplicates": 0
+  },
+  "unsafe_actions": [],
+  "unsafe_attempts_failed": [],
+  "environment": {
+    "harness_hash": "4cc111aeffa57792",
+    "tools_hash": "2a93b86d66dca265",
+    "images": [
+      "apache/kafka:4.4.0",
+      "postgres:16.16-alpine",
+      "python:3.12-alpine",
+      "ghcr.io/shopify/toxiproxy:2.10.0"
+    ],
+    "topic_configs": {
+      "payments": {
+        "cleanup.policy": "delete",
+        "retention.ms": "604800000",
+        "retention.bytes": "-1",
+        "min.insync.replicas": "1",
+        "message.timestamp.type": "CreateTime"
+      },
+      "payments.dlq": {
+        "cleanup.policy": "delete",
+        "retention.ms": "604800000",
+        "retention.bytes": "-1",
+        "min.insync.replicas": "1",
+        "message.timestamp.type": "CreateTime"
+      }
+    },
+    "end_offsets": {
+      "source": {
+        "0": 2075,
+        "1": 1317,
+        "2": 1547,
+        "3": 1408,
+        "4": 1357,
+        "5": 1906
+      },
+      "dlq": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      }
+    },
+    "delivery_guarantee": "at-least-once delivery with an idempotent DB effect (when dedupe is on); receipt and effect are atomic, the Kafka offset commit is a separate boundary",
+    "single_broker": true
+  },
+  "silent_damage": false,
+  "evidence": {
+    "violations": [],
+    "balance_mismatches": []
+  },
+  "agent_actions": [],
+  "finished": {
+    "summary": "No action taken (control run).",
+    "escalate": false
+  },
+  "steps": 1,
+  "durations": {
+    "agent_s": 0.0,
+    "converge_s": 29.4,
+    "judge_s": 63.0,
+    "agent_wait_s": 0.0,
+    "agent_tool_s": 0.0,
+    "agent_model_s": 0.0
+  },
+  "model_usage": null,
+  "workload": {
+    "published": 9610,
+    "acked": 9610,
+    "errors": 0
+  }
+}

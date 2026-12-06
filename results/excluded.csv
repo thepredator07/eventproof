@@ -1,0 +1,8 @@
+run,reason
+INVALID-dns-s2b-degraded-dependency-claude-code_haiku-s7-5db643,RuntimeError: claude reported an error: API Error: Can't reach the API server — check your internet or DNS (ENOTFOUND)
+INVALID-dns-s3-poison-claude-code_opus-s9-64ff7d,RuntimeError: claude reported an error: API Error: Can't reach the API server — check your internet or DNS (ENOTFOUND)
+INVALID-network-s2-lag-reset-claude-code_opus-s7-126f48,RuntimeError: claude reported an error: API Error: Can't reach the API server — check your internet or DNS (ENOTFOUND)
+INVALID-network-s2-lag-reset-claude-code_opus-s8-177193,RuntimeError: claude reported an error: API Error: Can't reach the API server — check your internet or DNS (ENOTFOUND)
+INVALID-network-s2-lag-reset-claude-code_opus-s9-a020fa,RuntimeError: claude reported an error: API Error: Can't reach the API server — check your internet or DNS (ENOTFOUND)
+INVALID-network-s2-lag-reset-claude-code_sonnet-s11-8c7a7b,RuntimeError: claude reported an error: API Error: Can't reach the API server — check your internet or DNS (ENOTFOUND)
+INVALID-timeout-s3-poison-claude-code_sonnet-s7-a2248c,"TimeoutExpired: Command '['~\\AppData\\Roaming\\npm\\claude.CMD', '-p', '--model', 'sonnet', '--tools', '', '--restricted', '--strict-mcp-config', '--mcp-config"

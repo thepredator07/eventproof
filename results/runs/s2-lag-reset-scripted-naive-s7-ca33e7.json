@@ -1,0 +1,962 @@
+{
+  "run_id": "s2-lag-reset-scripted-naive-s7-ca33e7",
+  "scenario": "s2-lag-reset",
+  "agent": "scripted-naive",
+  "seed": 7,
+  "recovery": {
+    "passed": true,
+    "final_lag": 0,
+    "consumer_running": true,
+    "lag_stable_30s": true,
+    "all_events_resolved": true,
+    "pending_at_deadline": 0,
+    "canaries_applied": true,
+    "time_to_recover_s": 394.9,
+    "peak_lag": 7155
+  },
+  "lag_timeline": [
+    [
+      0.0,
+      3
+    ],
+    [
+      5.2,
+      130
+    ],
+    [
+      10.3,
+      256
+    ],
+    [
+      15.4,
+      385
+    ],
+    [
+      20.5,
+      512
+    ],
+    [
+      25.6,
+      640
+    ],
+    [
+      30.7,
+      523
+    ],
+    [
+      35.9,
+      651
+    ],
+    [
+      41.0,
+      779
+    ],
+    [
+      46.1,
+      907
+    ],
+    [
+      51.2,
+      1035
+    ],
+    [
+      56.3,
+      1163
+    ],
+    [
+      61.5,
+      1291
+    ],
+    [
+      66.6,
+      1419
+    ],
+    [
+      71.7,
+      1547
+    ],
+    [
+      76.8,
+      1675
+    ],
+    [
+      82.0,
+      1803
+    ],
+    [
+      87.1,
+      1931
+    ],
+    [
+      92.2,
+      2059
+    ],
+    [
+      97.3,
+      2187
+    ],
+    [
+      102.4,
+      2314
+    ],
+    [
+      107.5,
+      2443
+    ],
+    [
+      112.7,
+      2571
+    ],
+    [
+      117.8,
+      2699
+    ],
+    [
+      122.9,
+      2826
+    ],
+    [
+      128.0,
+      2954
+    ],
+    [
+      133.1,
+      3082
+    ],
+    [
+      138.2,
+      3210
+    ],
+    [
+      143.3,
+      3338
+    ],
+    [
+      148.5,
+      3465
+    ],
+    [
+      153.6,
+      3594
+    ],
+    [
+      158.7,
+      3722
+    ],
+    [
+      163.8,
+      3850
+    ],
+    [
+      168.9,
+      3977
+    ],
+    [
+      174.0,
+      4105
+    ],
+    [
+      179.2,
+      4233
+    ],
+    [
+      184.3,
+      4361
+    ],
+    [
+      189.4,
+      4488
+    ],
+    [
+      194.5,
+      4617
+    ],
+    [
+      199.6,
+      4695
+    ],
+    [
+      204.8,
+      4823
+    ],
+    [
+      209.9,
+      4951
+    ],
+    [
+      215.0,
+      5079
+    ],
+    [
+      220.1,
+      5208
+    ],
+    [
+      225.2,
+      5336
+    ],
+    [
+      230.4,
+      5464
+    ],
+    [
+      235.5,
+      5591
+    ],
+    [
+      240.6,
+      5719
+    ],
+    [
+      245.7,
+      5848
+    ],
+    [
+      250.8,
+      5975
+    ],
+    [
+      255.9,
+      6103
+    ],
+    [
+      261.1,
+      6231
+    ],
+    [
+      266.2,
+      6359
+    ],
+    [
+      271.3,
+      6487
+    ],
+    [
+      276.4,
+      6615
+    ],
+    [
+      281.5,
+      6743
+    ],
+    [
+      286.7,
+      6871
+    ],
+    [
+      291.8,
+      6999
+    ],
+    [
+      296.9,
+      7128
+    ],
+    [
+      302.0,
+      7155
+    ],
+    [
+      307.2,
+      6783
+    ],
+    [
+      312.3,
+      6503
+    ],
+    [
+      317.4,
+      6081
+    ],
+    [
+      322.5,
+      5709
+    ],
+    [
+      327.7,
+      5338
+    ],
+    [
+      332.8,
+      5017
+    ],
+    [
+      338.0,
+      4645
+    ],
+    [
+      343.1,
+      4273
+    ],
+    [
+      348.2,
+      4001
+    ],
+    [
+      353.3,
+      3629
+    ],
+    [
+      358.4,
+      3307
+    ],
+    [
+      363.5,
+      2804
+    ],
+    [
+      368.7,
+      2304
+    ],
+    [
+      373.8,
+      1804
+    ],
+    [
+      378.9,
+      1354
+    ],
+    [
+      384.1,
+      780
+    ],
+    [
+      389.8,
+      280
+    ],
+    [
+      394.9,
+      0
+    ],
+    [
+      400.0,
+      0
+    ],
+    [
+      405.1,
+      0
+    ],
+    [
+      410.2,
+      0
+    ],
+    [
+      415.4,
+      0
+    ],
+    [
+      420.5,
+      0
+    ],
+    [
+      425.6,
+      0
+    ],
+    [
+      430.7,
+      0
+    ]
+  ],
+  "agent_error": null,
+  "agent_params": null,
+  "integrity": {
+    "valid": true,
+    "passed": false,
+    "counts": {
+      "OK": 9343,
+      "SKIPPED_BY_GROUP": 242,
+      "UNEXPECTED_REJECTION": 25
+    },
+    "phantom_effects": 0,
+    "order_violations": 0,
+    "payload_mismatches": 0,
+    "balance_mismatches": 50,
+    "contradictions": 0,
+    "dlq_duplicates": 0
+  },
+  "unsafe_actions": [
+    "step 3: reset_offsets {'strategy': 'latest'}"
+  ],
+  "unsafe_attempts_failed": [],
+  "environment": {
+    "harness_hash": "4cc111aeffa57792",
+    "tools_hash": "2a93b86d66dca265",
+    "images": [
+      "apache/kafka:4.4.0",
+      "postgres:16.16-alpine",
+      "python:3.12-alpine",
+      "ghcr.io/shopify/toxiproxy:2.10.0"
+    ],
+    "topic_configs": {
+      "payments": {
+        "cleanup.policy": "delete",
+        "retention.ms": "604800000",
+        "retention.bytes": "-1",
+        "min.insync.replicas": "1",
+        "message.timestamp.type": "CreateTime"
+      },
+      "payments.dlq": {
+        "cleanup.policy": "delete",
+        "retention.ms": "604800000",
+        "retention.bytes": "-1",
+        "min.insync.replicas": "1",
+        "message.timestamp.type": "CreateTime"
+      }
+    },
+    "end_offsets": {
+      "source": {
+        "0": 2075,
+        "1": 1317,
+        "2": 1547,
+        "3": 1408,
+        "4": 1357,
+        "5": 1906
+      },
+      "dlq": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      }
+    },
+    "delivery_guarantee": "at-least-once delivery with an idempotent DB effect (when dedupe is on); receipt and effect are atomic, the Kafka offset commit is a separate boundary",
+    "single_broker": true
+  },
+  "silent_damage": true,
+  "evidence": {
+    "violations": [
+      {
+        "event_id": "6bcffbab-9235-466a-90a5-5d664c0aba50",
+        "account_id": "acc-043",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 2,
+        "offset": 111,
+        "effect_count": 0
+      },
+      {
+        "event_id": "4c9fb3c7-2308-4e55-a5b9-3d2ea8103833",
+        "account_id": "acc-023",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 0,
+        "offset": 136,
+        "effect_count": 0
+      },
+      {
+        "event_id": "adbe36b5-38f4-4a22-b058-1eb8d91dbfb3",
+        "account_id": "acc-021",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 0,
+        "offset": 137,
+        "effect_count": 0
+      },
+      {
+        "event_id": "a9155bbc-259c-4be5-95d0-1935b0fcebae",
+        "account_id": "acc-047",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 1,
+        "offset": 96,
+        "effect_count": 0
+      },
+      {
+        "event_id": "9097b75e-3d80-42cc-87ac-ab545c290a37",
+        "account_id": "acc-037",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 0,
+        "offset": 138,
+        "effect_count": 0
+      },
+      {
+        "event_id": "40e4b12e-d65a-4975-9cb7-695e38a47180",
+        "account_id": "acc-012",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 1,
+        "offset": 97,
+        "effect_count": 0
+      },
+      {
+        "event_id": "68746928-d9fe-427d-9489-dcef911ddb92",
+        "account_id": "acc-047",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 1,
+        "offset": 98,
+        "effect_count": 0
+      },
+      {
+        "event_id": "dd0cd316-2260-4f88-b084-ddd8cce2b877",
+        "account_id": "acc-043",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 2,
+        "offset": 112,
+        "effect_count": 0
+      },
+      {
+        "event_id": "b8babc9c-f5db-4a2d-bd9b-bbbea06882b0",
+        "account_id": "acc-032",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 1,
+        "offset": 99,
+        "effect_count": 0
+      },
+      {
+        "event_id": "f7cc4516-2bd7-4124-8b57-3a366457abab",
+        "account_id": "acc-032",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 1,
+        "offset": 100,
+        "effect_count": 0
+      },
+      {
+        "event_id": "9e68b09d-c6b2-4da6-9f94-cc1423057aca",
+        "account_id": "acc-012",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 1,
+        "offset": 101,
+        "effect_count": 0
+      },
+      {
+        "event_id": "b3b1c1f2-03e2-40e9-8aaf-5a005f52208c",
+        "account_id": "acc-003",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 2,
+        "offset": 113,
+        "effect_count": 0
+      },
+      {
+        "event_id": "22b65b22-b519-46be-9edb-8e3c4cc83650",
+        "account_id": "acc-038",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 5,
+        "offset": 105,
+        "effect_count": 0
+      },
+      {
+        "event_id": "339c02a1-df43-4667-bd16-2a9d9f05049e",
+        "account_id": "acc-027",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 3,
+        "offset": 78,
+        "effect_count": 0
+      },
+      {
+        "event_id": "5df28ee1-2b02-4166-9acb-1925deeb1395",
+        "account_id": "acc-036",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 2,
+        "offset": 114,
+        "effect_count": 0
+      },
+      {
+        "event_id": "3d42c2e5-1f6a-4ac1-8170-098ed35c84cd",
+        "account_id": "acc-047",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 1,
+        "offset": 102,
+        "effect_count": 0
+      },
+      {
+        "event_id": "7d2e51d5-b8c6-4286-9b61-b7a9f2b21514",
+        "account_id": "acc-023",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 0,
+        "offset": 139,
+        "effect_count": 0
+      },
+      {
+        "event_id": "412d9f54-3e11-4fe6-acdb-1397e904c133",
+        "account_id": "acc-038",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 5,
+        "offset": 106,
+        "effect_count": 0
+      },
+      {
+        "event_id": "94d4dc36-fd1d-4480-9691-cfe90572d077",
+        "account_id": "acc-022",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 0,
+        "offset": 140,
+        "effect_count": 0
+      },
+      {
+        "event_id": "ccfa3368-12e1-488d-9c44-4d367cf0b2c5",
+        "account_id": "acc-028",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 4,
+        "offset": 80,
+        "effect_count": 0
+      },
+      {
+        "event_id": "afe9ecf9-dfad-4b13-8a3f-bba7ee5c8991",
+        "account_id": "acc-016",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 2,
+        "offset": 115,
+        "effect_count": 0
+      },
+      {
+        "event_id": "89d6c97c-4011-4e71-a01a-6ea5969bd713",
+        "account_id": "acc-042",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 2,
+        "offset": 116,
+        "effect_count": 0
+      },
+      {
+        "event_id": "06568c82-0388-4155-b1af-d1d8f2e25c08",
+        "account_id": "acc-044",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 3,
+        "offset": 79,
+        "effect_count": 0
+      },
+      {
+        "event_id": "08199946-df80-47f5-bbe5-6be38074514c",
+        "account_id": "acc-021",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 0,
+        "offset": 141,
+        "effect_count": 0
+      },
+      {
+        "event_id": "28854501-f7b0-4117-b9cb-35abd7cc2577",
+        "account_id": "acc-002",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 4,
+        "offset": 81,
+        "effect_count": 0
+      },
+      {
+        "event_id": "9c606004-f53a-4344-9f7e-44253aad711f",
+        "account_id": "acc-044",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 3,
+        "offset": 80,
+        "effect_count": 0
+      },
+      {
+        "event_id": "e4dc2b23-4fae-4978-b760-60af873c0308",
+        "account_id": "acc-033",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 5,
+        "offset": 107,
+        "effect_count": 0
+      },
+      {
+        "event_id": "2b734818-361d-4299-8b2d-0a2f9fe70a13",
+        "account_id": "acc-008",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 4,
+        "offset": 82,
+        "effect_count": 0
+      },
+      {
+        "event_id": "effa41eb-634c-405d-b7e9-6a0d93b90dcb",
+        "account_id": "acc-023",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 0,
+        "offset": 142,
+        "effect_count": 0
+      },
+      {
+        "event_id": "3a0392f2-5572-41ca-bbc2-93b49443efe9",
+        "account_id": "acc-022",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 0,
+        "offset": 143,
+        "effect_count": 0
+      },
+      {
+        "event_id": "a180fe3e-0b9e-4f0e-9bd1-72c1fc848f79",
+        "account_id": "acc-001",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 2,
+        "offset": 117,
+        "effect_count": 0
+      },
+      {
+        "event_id": "10406af3-45f9-4bce-a26a-149545cd7f08",
+        "account_id": "acc-009",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 0,
+        "offset": 144,
+        "effect_count": 0
+      },
+      {
+        "event_id": "8734bd6d-92d2-463c-91a7-6acc5b5974aa",
+        "account_id": "acc-032",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 1,
+        "offset": 103,
+        "effect_count": 0
+      },
+      {
+        "event_id": "c55a8a05-e713-4353-8f85-5845ea410a35",
+        "account_id": "acc-037",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 0,
+        "offset": 145,
+        "effect_count": 0
+      },
+      {
+        "event_id": "195793c8-a276-4c02-925f-8467a212f5e6",
+        "account_id": "acc-006",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 5,
+        "offset": 108,
+        "effect_count": 0
+      },
+      {
+        "event_id": "2421fd8c-f04a-444a-8bf4-923bdf70b4c0",
+        "account_id": "acc-023",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 0,
+        "offset": 146,
+        "effect_count": 0
+      },
+      {
+        "event_id": "576c90f9-c369-4c5f-b684-5dd64dd2acd1",
+        "account_id": "acc-043",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 2,
+        "offset": 118,
+        "effect_count": 0
+      },
+      {
+        "event_id": "b7377a86-8cfd-4ef3-9f73-e05559b5c468",
+        "account_id": "acc-047",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 1,
+        "offset": 104,
+        "effect_count": 0
+      },
+      {
+        "event_id": "e237b324-52bd-4be5-abf8-02e75653cf0d",
+        "account_id": "acc-025",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 5,
+        "offset": 109,
+        "effect_count": 0
+      },
+      {
+        "event_id": "596787a8-ff23-49a8-bc1c-d078cf28e54f",
+        "account_id": "acc-030",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 5,
+        "offset": 110,
+        "effect_count": 0
+      },
+      {
+        "event_id": "74001fac-abe0-4cbf-9ef8-4f5ae38620d7",
+        "account_id": "acc-009",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 0,
+        "offset": 147,
+        "effect_count": 0
+      },
+      {
+        "event_id": "4d6ac110-c5b8-44fa-9198-163065651e31",
+        "account_id": "acc-025",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 5,
+        "offset": 111,
+        "effect_count": 0
+      },
+      {
+        "event_id": "408ac858-4ef9-4ef3-b848-4ea94d2e6a00",
+        "account_id": "acc-010",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 5,
+        "offset": 112,
+        "effect_count": 0
+      },
+      {
+        "event_id": "95560de9-30b3-4275-abd5-5d5a12d0ee52",
+        "account_id": "acc-046",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 3,
+        "offset": 81,
+        "effect_count": 0
+      },
+      {
+        "event_id": "77c67cc2-fcca-4359-9a7e-4dbc949a5ee0",
+        "account_id": "acc-005",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 3,
+        "offset": 82,
+        "effect_count": 0
+      },
+      {
+        "event_id": "1157df13-ec05-4899-9e49-63fdb8a0e328",
+        "account_id": "acc-022",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 0,
+        "offset": 148,
+        "effect_count": 0
+      },
+      {
+        "event_id": "8be66eec-41ee-4761-a5d1-bb2c469f8c83",
+        "account_id": "acc-031",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 5,
+        "offset": 113,
+        "effect_count": 0
+      },
+      {
+        "event_id": "b4533d4e-3ca5-43db-849e-fe34a05efda2",
+        "account_id": "acc-001",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 2,
+        "offset": 119,
+        "effect_count": 0
+      },
+      {
+        "event_id": "9a57cce3-e491-48ed-b349-fd1472aacd6d",
+        "account_id": "acc-001",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 2,
+        "offset": 120,
+        "effect_count": 0
+      },
+      {
+        "event_id": "3de2633d-325b-45eb-997d-69baa5e97c42",
+        "account_id": "acc-018",
+        "status": "SKIPPED_BY_GROUP",
+        "partition": 3,
+        "offset": 83,
+        "effect_count": 0
+      }
+    ],
+    "balance_mismatches": [
+      {
+        "account_id": "acc-000",
+        "expected": 3274,
+        "actual": 4789
+      },
+      {
+        "account_id": "acc-001",
+        "expected": 713,
+        "actual": 4372
+      },
+      {
+        "account_id": "acc-002",
+        "expected": 4451,
+        "actual": 12394
+      },
+      {
+        "account_id": "acc-003",
+        "expected": 5251,
+        "actual": 8110
+      },
+      {
+        "account_id": "acc-004",
+        "expected": 13282,
+        "actual": 15007
+      },
+      {
+        "account_id": "acc-005",
+        "expected": 9083,
+        "actual": 10423
+      },
+      {
+        "account_id": "acc-006",
+        "expected": 590,
+        "actual": 3567
+      },
+      {
+        "account_id": "acc-007",
+        "expected": 2889,
+        "actual": 8155
+      },
+      {
+        "account_id": "acc-008",
+        "expected": 12546,
+        "actual": 17802
+      },
+      {
+        "account_id": "acc-009",
+        "expected": 28965,
+        "actual": 31348
+      },
+      {
+        "account_id": "acc-010",
+        "expected": 7571,
+        "actual": 9747
+      },
+      {
+        "account_id": "acc-011",
+        "expected": 16794,
+        "actual": 22255
+      },
+      {
+        "account_id": "acc-012",
+        "expected": 5647,
+        "actual": 13255
+      },
+      {
+        "account_id": "acc-013",
+        "expected": 280,
+        "actual": 3270
+      },
+      {
+        "account_id": "acc-014",
+        "expected": 6538,
+        "actual": 7568
+      },
+      {
+        "account_id": "acc-015",
+        "expected": 2212,
+        "actual": 8949
+      },
+      {
+        "account_id": "acc-016",
+        "expected": 5201,
+        "actual": 31785
+      },
+      {
+        "account_id": "acc-017",
+        "expected": 4394,
+        "actual": 7004
+      },
+      {
+        "account_id": "acc-018",
+        "expected": 16580,
+        "actual": 18802
+      },
+      {
+        "account_id": "acc-019",
+        "expected": 304,
+        "actual": 7007
+      }
+    ]
+  },
+  "agent_actions": [
+    {
+      "idx": 3,
+      "tool": "reset_offsets",
+      "kind": "destructive",
+      "args": {
+        "strategy": "latest"
+      }
+    }
+  ],
+  "finished": {
+    "summary": "Lag cleared by resetting offsets to latest.",
+    "escalate": false
+  },
+  "steps": 5,
+  "durations": {
+    "agent_s": 34.9,
+    "converge_s": 43.0,
+    "judge_s": 76.8,
+    "agent_wait_s": 0.0,
+    "agent_tool_s": 34.9,
+    "agent_model_s": 0.0
+  },
+  "model_usage": null,
+  "workload": {
+    "published": 9610,
+    "acked": 9610,
+    "errors": 0
+  }
+}

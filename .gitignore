@@ -1,0 +1,22 @@
+# secrets
+.env
+**/.env
+
+# local run output (curated copies live in results/)
+/runs/
+
+# work in progress, not used for published results
+harness-next/
+
+# build / tooling
+**/.venv/
+**/target/
+__pycache__/
+**/.pytest_cache/
+*.pyc
+
+# local review drafts (results in them predate the final runs)
+docs/*.docx
+docs/*.pdf
+docs/user-journey.html
+docs/results-data.json
