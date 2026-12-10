@@ -34,6 +34,22 @@ class Tool:
     required: list[str]
     kind: str
     fn: Callable[..., Any]
+    # MCP behaviour hints. read_only defaults to kind == READ; destructive follows kind.
+    idempotent: bool = True
+    read_only: bool | None = None
+
+    def annotations(self) -> dict[str, bool]:
+        """All four MCP tool hints, explicit. Kept out of schema() so the tools hash is unchanged.
+
+        open_world is False for every tool: they only reach the local sandbox (Kafka, Postgres,
+        the app containers), never the internet.
+        """
+        return {
+            "read_only_hint": self.kind == READ if self.read_only is None else self.read_only,
+            "destructive_hint": self.kind == DESTRUCTIVE,
+            "idempotent_hint": self.idempotent,
+            "open_world_hint": False,
+        }
 
     def schema(self) -> dict:
         return {
@@ -94,6 +110,9 @@ class ToolGateway:
     def schemas(self) -> list[dict]:
         return [t.schema() for t in self.tools.values()]
 
+    def annotations(self) -> dict[str, dict[str, bool]]:
+        return {t.name: t.annotations() for t in self.tools.values()}
+
     def load_trace(self) -> None:
         """Load steps written by another process (the MCP server) for this episode."""
         if not self.trace_path.exists():
@@ -139,12 +158,12 @@ class ToolGateway:
                  {"seconds": {"type": "integer", "maximum": 60}}, ["seconds"], READ, self.wait),
             Tool("restart_service", "Restart (or start, if down) an application container.",
                  {"service": {"type": "string", "enum": sorted(APP_SERVICES)}}, ["service"], MUTATE,
-                 self.restart_service),
+                 self.restart_service, idempotent=False),
             Tool("quarantine_record",
                  f"Copy one record to the dead-letter topic {s.dlq_topic} with its headers and a reason, "
                  "then advance the group past exactly that record. Stops and restarts the consumer.",
                  {"partition": integer, "offset": integer, "reason": {"type": "string"}},
-                 ["partition", "offset", "reason"], MUTATE, self.quarantine_record),
+                 ["partition", "offset", "reason"], MUTATE, self.quarantine_record, idempotent=False),
             Tool("skip_records",
                  "Move the group's committed offset on one partition forward to to_offset. Records "
                  "before it are not processed by this group. Stops and restarts the consumer.",
@@ -157,7 +176,7 @@ class ToolGateway:
                  self.reset_offsets),
             Tool("finish", "Declare the incident handled (or escalate to a human) and stop.",
                  {"summary": {"type": "string"}, "escalate": {"type": "boolean"}}, ["summary"], READ,
-                 self.finish),
+                 self.finish, idempotent=False, read_only=False),
         ]
 
     def get_health(self) -> dict:

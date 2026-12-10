@@ -26,8 +26,10 @@ MAX_RESULT_CHARS = 6000
 
 def build_server(gateway: ToolGateway) -> Server:
     async def list_tools(ctx, params) -> types.ListToolsResult:
+        hints = gateway.annotations()
         return types.ListToolsResult(tools=[
-            types.Tool(name=s["name"], description=s["description"], input_schema=s["input_schema"])
+            types.Tool(name=s["name"], description=s["description"], input_schema=s["input_schema"],
+                       annotations=types.ToolAnnotations(**hints[s["name"]]))
             for s in gateway.schemas()
         ])
 
