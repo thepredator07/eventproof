@@ -1,5 +1,7 @@
 # EventProof
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/thepredator07-eventproof-3pf38a?v=8d8ae35123a93fd02eaa190975188d3c)](https://m8ven.ai/mcp/thepredator07-eventproof-3pf38a?s=readme)
+
 **Can an AI agent fix a broken Kafka pipeline without corrupting the data underneath?**
 
 EventProof is a small, reproducible benchmark for AI incident-response agents. It breaks a real
